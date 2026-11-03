@@ -1,0 +1,14 @@
+### Migration audit helpers
+
+Start with `../docs/boot4-audit.md`, not a runner's process exit status. These scripts intentionally run failing counterfactuals and can exit successfully after Maven failed. Actual commands, Maven result summaries and logs are the evidence. Historical incremental successes are not proof that a removal is safe.
+
+Run from the aggregator root with Maven's JDK 25 configuration. Build/install the migration BOMs and computation snapshot as documented before server runs. Do not execute two experiments/builds against the same submodule concurrently. Source experiments save original bytes and restore them in `finally`; an external kill or machine shutdown still requires checking the worktree. No runner is a production launch command.
+
+* `boot4_parent_audit.py case-proof-clean` and `study-proof-clean`: clean failing comparisons and clean restored validations. Other modes cover the six repositories listed in the main report.
+* `boot4_persistence_audit.py`: historical and fresh persistence experiments; use `fresh`/`finish` for the corrected clean comparisons described in its report. Some historical modes deliberately retain early experiments that failed Checkstyle or selected nonexistent tests; those outcomes are explicitly not behavioral proof.
+* `boot4_libraries_counterfactual.py` / `boot4_libraries_jetty.py`: named library perturbations and an uninstalled exact-BOM Jetty HTTP probe. Some removal cases require the original migration revision because redundant lines have now been removed.
+* `boot4_audit_baselines.py`, `boot4_modules_probes.py`, `boot4_refresh_validation.py`: module baseline/probe/refreshed-clean runs. They are scoped to the documented repositories, not a universal build tool.
+* `Boot4DynamicPropertiesProbe.java`, `Boot4HttpStatusProbe.java`: standalone source probes. Use JDK 25 `java --class-path <the corresponding Maven test classpath> <source-file>`; the shell's default Java 11 is insufficient. Maven's `dependency:build-classpath` produces that classpath.
+* `boot4_evidence_digest.py`: index locally retained logs into bounded, hashed excerpts and pin the current 43 repository refs without fetching.
+
+Raw logs, generated Jetty probe POM/build outputs and local classpaths are intentionally not committed. The Jetty runner regenerates its POM; its real HTTP test source is committed. Reruns overwrite matching local log labels, so preserve copies when comparing runs across environments. Reports distinguish unit-phase `test` from Failsafe `verify` and the explicit IIDM `tck` profile; do not infer later-phase execution from a reactor build success.

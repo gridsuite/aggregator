@@ -1,0 +1,389 @@
+[
+  {
+    "repository": "backend/libs/powsybl-network-store",
+    "branch": "springboot4",
+    "final_head": "49a33136bd53f848fb86c82cfc3bcde8bc19c69e",
+    "local_main": "8fdc40abb31bdce9fae0c28463d3be876caac593",
+    "local_main_merge_base": "8fdc40abb31bdce9fae0c28463d3be876caac593",
+    "original_available_origin_springboot4": "3a23de4020031dbc820fa5780742d7a7cf62042f",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/powsybl-single-line-diagram-server",
+    "branch": "springboot4",
+    "final_head": "95049afeded3818c7d35772f3c889768f54b99f3",
+    "local_main": "6ddc64f583ef60fb9bcf11a0969325eb5be910e9",
+    "local_main_merge_base": "6ddc64f583ef60fb9bcf11a0969325eb5be910e9",
+    "original_available_origin_springboot4": "95049afeded3818c7d35772f3c889768f54b99f3",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/powsybl-network-conversion-server",
+    "branch": "springboot4",
+    "final_head": "401dcf23fe0251ece9c04679046dc7c2599f9206",
+    "local_main": "3b4d5d2e9c5c1c95963ac707f08418f8ebe38495",
+    "local_main_merge_base": "3b4d5d2e9c5c1c95963ac707f08418f8ebe38495",
+    "original_available_origin_springboot4": "401dcf23fe0251ece9c04679046dc7c2599f9206",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/libs/powsybl-ws-commons",
+    "branch": "springboot4",
+    "final_head": "751794653d9e9908a63d71aee7387bdae899533a",
+    "local_main": "aa1150c6403a3808b12153ef307fd08082f3c2d9",
+    "local_main_merge_base": "aa1150c6403a3808b12153ef307fd08082f3c2d9",
+    "original_available_origin_springboot4": "d8a077c04ad11e02dacbdb727bafc964ca4ec8fc",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/study-server",
+    "branch": "springboot4",
+    "final_head": "c95b3533b15889a8393c42e492964832f497116d",
+    "local_main": "0ef601d9c4d5fce71b521bbf5dcaf69d8157673b",
+    "local_main_merge_base": "0ef601d9c4d5fce71b521bbf5dcaf69d8157673b",
+    "original_available_origin_springboot4": "c95b3533b15889a8393c42e492964832f497116d",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/network-map-server",
+    "branch": "springboot4",
+    "final_head": "5cfbbcf891c55cb00a632202d85532019f1959ea",
+    "local_main": "69422a3a9d60a47bb7b2b08a06930dc92140304c",
+    "local_main_merge_base": "69422a3a9d60a47bb7b2b08a06930dc92140304c",
+    "original_available_origin_springboot4": "5cfbbcf891c55cb00a632202d85532019f1959ea",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/network-modification-server",
+    "branch": "springboot4",
+    "final_head": "c83c46e465c01e2da731061bf634e049fa2bd833",
+    "local_main": "9300a93495d05cd4c2aa465660c081ce6db82e4a",
+    "local_main_merge_base": "9300a93495d05cd4c2aa465660c081ce6db82e4a",
+    "original_available_origin_springboot4": "c83c46e465c01e2da731061bf634e049fa2bd833",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/gateway",
+    "branch": "springboot4",
+    "final_head": "419b1bd54a2c3295db8a9e0d6082fd467f00cd09",
+    "local_main": "1cbca7408a553d980afda4248bfce6e4efbdf88b",
+    "local_main_merge_base": "1cbca7408a553d980afda4248bfce6e4efbdf88b",
+    "original_available_origin_springboot4": "419b1bd54a2c3295db8a9e0d6082fd467f00cd09",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/loadflow-server",
+    "branch": "springboot4",
+    "final_head": "de98fdbb62f1dc1c7ac9ce64be799ec676fabbf5",
+    "local_main": "48e78e7b22d061a172a034181e72b2d97e3594ba",
+    "local_main_merge_base": "48e78e7b22d061a172a034181e72b2d97e3594ba",
+    "original_available_origin_springboot4": "de98fdbb62f1dc1c7ac9ce64be799ec676fabbf5",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/build/dependencies",
+    "branch": "springboot4",
+    "final_head": "82f2b467444f46cfc6ce1e693c9c0c12d2afb43b",
+    "local_main": "c7daf07c9187073f49a7af36d6e4facd6333f947",
+    "local_main_merge_base": "b66b35ed131cd29a094e56ee3e54febb57737333",
+    "original_available_origin_springboot4": "82f2b467444f46cfc6ce1e693c9c0c12d2afb43b",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/actions-server",
+    "branch": "springboot4",
+    "final_head": "f28a8a3db11ed7c3381f42b4adc6e7f60bd703fd",
+    "local_main": "4800bc26b692dcc1874524fd40539d0678b0d137",
+    "local_main_merge_base": "4800bc26b692dcc1874524fd40539d0678b0d137",
+    "original_available_origin_springboot4": "f28a8a3db11ed7c3381f42b4adc6e7f60bd703fd",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/security-analysis-server",
+    "branch": "springboot4",
+    "final_head": "1b16b80cef16455712d894e7bccb4517834661a3",
+    "local_main": "2ede37489aa15b595cec86f0fb1ccea3a064d45f",
+    "local_main_merge_base": "2ede37489aa15b595cec86f0fb1ccea3a064d45f",
+    "original_available_origin_springboot4": "038226b8146459ef6cdd757664ae6a276975211c",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/config-server",
+    "branch": "springboot4",
+    "final_head": "9bf6809841d06f556b3a0c3e0077a4f001b02299",
+    "local_main": "63cd40652f335e72b8da9da62177c44e1aa67a29",
+    "local_main_merge_base": "63cd40652f335e72b8da9da62177c44e1aa67a29",
+    "original_available_origin_springboot4": "e83ccd50c8ff710ca47951748355c3df5b307fd5",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/config-notification-server",
+    "branch": "springboot4",
+    "final_head": "876d3dd0da19563aef471c54395616c9648979be",
+    "local_main": "46b34516209050869639e4ce584b089df7065762",
+    "local_main_merge_base": "46b34516209050869639e4ce584b089df7065762",
+    "original_available_origin_springboot4": "876d3dd0da19563aef471c54395616c9648979be",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/directory-server",
+    "branch": "springboot4",
+    "final_head": "e0db5def3fe2067f5d7e2e52a6e941c06dab68ac",
+    "local_main": "ff6fce476f1ae81c2650ccbe3fc330008f708030",
+    "local_main_merge_base": "ff6fce476f1ae81c2650ccbe3fc330008f708030",
+    "original_available_origin_springboot4": "e0db5def3fe2067f5d7e2e52a6e941c06dab68ac",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/dynamic-simulation-server",
+    "branch": "springboot4",
+    "final_head": "c59521ece7d439816f669569e77da9c7d97c7163",
+    "local_main": "6ed9135f8659bbb19ec5200a45c7675481630822",
+    "local_main_merge_base": "6ed9135f8659bbb19ec5200a45c7675481630822",
+    "original_available_origin_springboot4": "c59521ece7d439816f669569e77da9c7d97c7163",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/dynamic-security-analysis-server",
+    "branch": "springboot4",
+    "final_head": "82553dd064dbf7e369eb8f6a4e456f7ac8ca2e49",
+    "local_main": "e09efe5af63ba90e0d69260545be191f33634185",
+    "local_main_merge_base": "e09efe5af63ba90e0d69260545be191f33634185",
+    "original_available_origin_springboot4": "a64015559433e984b792e3520833b3a37be96ee8",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/dynamic-margin-calculation-server",
+    "branch": "springboot4",
+    "final_head": "6b1bec4ff81ca2a599c251944ad8b79fce02156b",
+    "local_main": "8fdf8bd6d28e57aaf7e139fba7925226bdd39b61",
+    "local_main_merge_base": "8fdf8bd6d28e57aaf7e139fba7925226bdd39b61",
+    "original_available_origin_springboot4": "8681cecd2ce86d7b8cecc3b9ea16531b9977181b",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/filter-server",
+    "branch": "springboot4",
+    "final_head": "39bb80f72b69c6a7daac3c1e461b647433606f50",
+    "local_main": "d1d341893e017433751ed9cd8ff6c6bcf134d42b",
+    "local_main_merge_base": "d1d341893e017433751ed9cd8ff6c6bcf134d42b",
+    "original_available_origin_springboot4": "39bb80f72b69c6a7daac3c1e461b647433606f50",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/dynamic-mapping-server",
+    "branch": "springboot4",
+    "final_head": "cd74622bd0949637d35bed426894ec347374d926",
+    "local_main": "9e9d769e4373cc1c5949dc97d7db01c4c4735d45",
+    "local_main_merge_base": "9e9d769e4373cc1c5949dc97d7db01c4c4735d45",
+    "original_available_origin_springboot4": "cd74622bd0949637d35bed426894ec347374d926",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/report-server",
+    "branch": "springboot4",
+    "final_head": "eb9ea14e68b4d1fb74a2957ce6fdb22109926878",
+    "local_main": "b83eef1fd91ff0a1fae6b0b5ccf7f08f6879ba04",
+    "local_main_merge_base": "b83eef1fd91ff0a1fae6b0b5ccf7f08f6879ba04",
+    "original_available_origin_springboot4": "eb9ea14e68b4d1fb74a2957ce6fdb22109926878",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/directory-notification-server",
+    "branch": "springboot4",
+    "final_head": "4f292ad188b02e17afeb5ef8247cae6995871479",
+    "local_main": "20c392b854876b5ed4be040a369e68fd46da42be",
+    "local_main_merge_base": "20c392b854876b5ed4be040a369e68fd46da42be",
+    "original_available_origin_springboot4": "4f292ad188b02e17afeb5ef8247cae6995871479",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/explore-server",
+    "branch": "springboot4",
+    "final_head": "f57df4410b972e2b8570145abda5e78d6d8bed64",
+    "local_main": "bb213677fe650ca838b7aa3e578c410ed66e2491",
+    "local_main_merge_base": "bb213677fe650ca838b7aa3e578c410ed66e2491",
+    "original_available_origin_springboot4": "f57df4410b972e2b8570145abda5e78d6d8bed64",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/case-import-server",
+    "branch": "springboot4",
+    "final_head": "695d84dd2c40c97b4e4d1f776c1c65a2c5d818a8",
+    "local_main": "a9d6c504f7acd9e27343f6b668eedbecfaf439a4",
+    "local_main_merge_base": "a9d6c504f7acd9e27343f6b668eedbecfaf439a4",
+    "original_available_origin_springboot4": "f591e7dc98cc200bd50eec214e8fb002a8d001a1",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/cgmes-gl-server",
+    "branch": "springboot4",
+    "final_head": "af9a3aa640ae1b516e1c50fca4104bc7a8dc1861",
+    "local_main": "e4c97b2f77e2c2cba29b185b789f3ec1471eaad4",
+    "local_main_merge_base": "e4c97b2f77e2c2cba29b185b789f3ec1471eaad4",
+    "original_available_origin_springboot4": "af9a3aa640ae1b516e1c50fca4104bc7a8dc1861",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/geo-data-server",
+    "branch": "springboot4",
+    "final_head": "06d7d510c1773a07a2cc48f02c9fc3e8368e4721",
+    "local_main": "358ba888c596848faee346bc5775a0c4f95e13fa",
+    "local_main_merge_base": "358ba888c596848faee346bc5775a0c4f95e13fa",
+    "original_available_origin_springboot4": "06d7d510c1773a07a2cc48f02c9fc3e8368e4721",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/sensitivity-analysis-server",
+    "branch": "springboot4",
+    "final_head": "de6080b4c572b8578026a949b5b9b828581fa46d",
+    "local_main": "5e24b38b7de910db7f12e9c0afc580d8316f405e",
+    "local_main_merge_base": "5e24b38b7de910db7f12e9c0afc580d8316f405e",
+    "original_available_origin_springboot4": "57e2821f68c0457cdefec1cbeef0a73de5182336",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/shortcircuit-server",
+    "branch": "springboot4",
+    "final_head": "728e92f1d0d853dbc5a92c62c269c855e385c245",
+    "local_main": "50eac051ac5483f589cc43611e9f17df179603a5",
+    "local_main_merge_base": "50eac051ac5483f589cc43611e9f17df179603a5",
+    "original_available_origin_springboot4": "728e92f1d0d853dbc5a92c62c269c855e385c245",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/study-notification-server",
+    "branch": "springboot4",
+    "final_head": "74f80d5e0d4a4f13cdf958fcd4e357189a717eb9",
+    "local_main": "f00e1eb85e9ad474a2a9212e4450dd768505b69d",
+    "local_main_merge_base": "f00e1eb85e9ad474a2a9212e4450dd768505b69d",
+    "original_available_origin_springboot4": "74f80d5e0d4a4f13cdf958fcd4e357189a717eb9",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/timeseries-server",
+    "branch": "springboot4",
+    "final_head": "61785abe107f4c9d933f92271b508f64e2485329",
+    "local_main": "21b00a86bf1c69c6d753c712c745c72ceb81d67d",
+    "local_main_merge_base": "21b00a86bf1c69c6d753c712c745c72ceb81d67d",
+    "original_available_origin_springboot4": "61785abe107f4c9d933f92271b508f64e2485329",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/user-admin-server",
+    "branch": "springboot4",
+    "final_head": "fff8a092d62cf74cb3b5b0c9bbf20e1561d5c54f",
+    "local_main": "b7d6c2b5d0918ce7723aacda54e18e1e9966c063",
+    "local_main_merge_base": "b7d6c2b5d0918ce7723aacda54e18e1e9966c063",
+    "original_available_origin_springboot4": "fff8a092d62cf74cb3b5b0c9bbf20e1561d5c54f",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/voltage-init-server",
+    "branch": "springboot4",
+    "final_head": "0cdafb18432a9a050abad1bc8b3000eb5c0da6d1",
+    "local_main": "c8f9544e7798900f33807bcb9d3a80528270106e",
+    "local_main_merge_base": "c8f9544e7798900f33807bcb9d3a80528270106e",
+    "original_available_origin_springboot4": "0cdafb18432a9a050abad1bc8b3000eb5c0da6d1",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/libs/powsybl-case-datasource",
+    "branch": "springboot4",
+    "final_head": "b7f26dd384bc9e8e3ee7b7d60afef3fd0f454e85",
+    "local_main": "2067cd3dc65eca8a76f592634fa23a55ba20d197",
+    "local_main_merge_base": "2067cd3dc65eca8a76f592634fa23a55ba20d197",
+    "original_available_origin_springboot4": "b7f26dd384bc9e8e3ee7b7d60afef3fd0f454e85",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/powsybl-case-server",
+    "branch": "springboot4",
+    "final_head": "e4f93d24f9eb5294b55c1ad30c318a2716181073",
+    "local_main": "dba153a3f0a82050f854fe4af6f455d4685d7451",
+    "local_main_merge_base": "dba153a3f0a82050f854fe4af6f455d4685d7451",
+    "original_available_origin_springboot4": "023bc8a2a9ff791e9fb00acbd3a3ab2afacad649",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/powsybl-network-store-server",
+    "branch": "springboot4",
+    "final_head": "b9ea1a4f87769a835b488a2b8a42f07074f7b66d",
+    "local_main": "b1199edd392425f045437ade2f64550a01e2dcbd",
+    "local_main_merge_base": "b1199edd392425f045437ade2f64550a01e2dcbd",
+    "original_available_origin_springboot4": "d04c4ef2d2137db1ebd24f919cd14cf4933f38ea",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/build/powsybl-ws-dependencies",
+    "branch": "springboot4",
+    "final_head": "672caba2cd816fb9935e4db595ebae37e5655ea8",
+    "local_main": "7565acdb0f9139ecb2bf33aec792d32e58d2b1ca",
+    "local_main_merge_base": "7565acdb0f9139ecb2bf33aec792d32e58d2b1ca",
+    "original_available_origin_springboot4": "672caba2cd816fb9935e4db595ebae37e5655ea8",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/study-config-server",
+    "branch": "springboot4",
+    "final_head": "02e6d355984d2b46a50454020b5b892f2920cc53",
+    "local_main": "f020282958907fe9f7d4bc952cd9100c9a8eac9b",
+    "local_main_merge_base": "f020282958907fe9f7d4bc952cd9100c9a8eac9b",
+    "original_available_origin_springboot4": "02e6d355984d2b46a50454020b5b892f2920cc53",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/user-identity-oidc-replication-server",
+    "branch": "springboot4",
+    "final_head": "08002b9af0b88858f048c8de149e5097426ad23e",
+    "local_main": "99814be7c82f52ba4b493db5d249b6b8384c4b29",
+    "local_main_merge_base": "99814be7c82f52ba4b493db5d249b6b8384c4b29",
+    "original_available_origin_springboot4": "08002b9af0b88858f048c8de149e5097426ad23e",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/libs/network-modification",
+    "branch": "springboot4",
+    "final_head": "b98025cb29f0d954ce8205367eb9eb2f5a3319a0",
+    "local_main": "50abda481294454e271ed4cceec351ba39aa249b",
+    "local_main_merge_base": "50abda481294454e271ed4cceec351ba39aa249b",
+    "original_available_origin_springboot4": "25f9be2494081f06f1890c6d8e37c02dacbf945d",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/libs/computation",
+    "branch": "springboot4",
+    "final_head": "a9b5a8a69871a9bf85678b86713a3c1a1c10987a",
+    "local_main": "660d85e34644b974eac102742d08f11250c5eecf",
+    "local_main_merge_base": "660d85e34644b974eac102742d08f11250c5eecf",
+    "original_available_origin_springboot4": "a9b5a8a69871a9bf85678b86713a3c1a1c10987a",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/monitor-core",
+    "branch": "springboot4",
+    "final_head": "931e7ac4796e3cee13c9a6bb45e11a2032a1b34f",
+    "local_main": "74f36876445c03019f18aa809653f5a578944b57",
+    "local_main_merge_base": "74f36876445c03019f18aa809653f5a578944b57",
+    "original_available_origin_springboot4": "931e7ac4796e3cee13c9a6bb45e11a2032a1b34f",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/servers/monitor-notification-server",
+    "branch": "springboot4",
+    "final_head": "6061f1d9b8574bf19353501a0bccf797634d8310",
+    "local_main": "ea1c7f1f98f6475f7ca64975095fb6429bd3e487",
+    "local_main_merge_base": "ea1c7f1f98f6475f7ca64975095fb6429bd3e487",
+    "original_available_origin_springboot4": "6061f1d9b8574bf19353501a0bccf797634d8310",
+    "tracked_worktree_diff": ""
+  },
+  {
+    "repository": "backend/libs/actions",
+    "branch": "springboot4",
+    "final_head": "1313f7059370ae461145be10a0b0003d5d3cd507",
+    "local_main": "47d9f89b6bd10244a26498846cd16a694c9ebc92",
+    "local_main_merge_base": "47d9f89b6bd10244a26498846cd16a694c9ebc92",
+    "original_available_origin_springboot4": "1313f7059370ae461145be10a0b0003d5d3cd507",
+    "tracked_worktree_diff": ""
+  }
+]
