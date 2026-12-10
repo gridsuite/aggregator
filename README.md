@@ -65,6 +65,49 @@ $ git submodule foreach --recursive 'gh pr review <branch> --approve || true'
 $ git submodule foreach --recursive 'gh pr merge <branch> --squash || true'
 ```
 
+## Bump a library version
+
+When a Gridsuite lib (`filter`, `computation`, `network-modification`, `actions`) is released, every repository
+depending on it must be bumped. Versions are centralised in `gridsuite-dependencies` (`backend/build/dependencies`)
+but many servers and libs **override them locally** (`gridsuite-filter.version`, `filter.version`, ...): those
+overrides are the ones that get forgotten.
+
+### Order of the bumps
+Release and merge level by level, each level depending on the previous one:
+1. the lib itself (e.g. `filter`)
+2. the libs depending on it (`actions`, `computation`, `network-modification`), then release them in turn
+3. `gridsuite-dependencies` (`backend/build/dependencies`)
+4. the servers
+
+### 1. List the dependents
+Locally (backend submodules must be checked out):
+```
+$ tools/lib-version-bump/find-dependents.sh filter --markdown   # or without --markdown for JSON
+```
+Repositories without version property are marked `via BOM gridsuite-dependencies`: nothing to bump there.
+
+Automatically: copy `tools/lib-version-bump/caller-workflow.example.yml` into `.github/workflows/` of the lib
+repository. Each PR on the lib then gets a comment with the list of dependents (updated on every push).
+The `Lib dependents report` workflow can also be run manually from the aggregator Actions tab.
+
+### 2. Open the bump PRs
+Run the `Dispatch lib version bump` workflow from the aggregator Actions tab:
+- `lib`: the lib name
+- `version`: the released version
+- `pat-token`: a PAT with `repo` and `workflow` scopes
+- `repos`: optional JSON array of repository URLs (all dependents by default)
+- `dry-run`: enabled by default, shows the diffs only. Run it a second time with it disabled to open the PRs.
+
+A `bump-<lib>-<version>` branch and a `Bump <lib> to <version>` PR are created in each repository
+(repositories already at that version are skipped). Review and merge them with the section above.
+
+### Without the workflow
+```
+$ tools/lib-version-bump/find-dependents.sh filter
+$ tools/lib-version-bump/bump-repo.sh backend/servers/loadflow-server pom.xml gridsuite-filter.version 2.1.0
+```
+A copy-paste ready version of this procedure for GoPro is in [tools/lib-version-bump/GOPRO.md](tools/lib-version-bump/GOPRO.md).
+
 ## Java Compile
 ### Partial recompile
 Setting a version property matching the current source code version of an

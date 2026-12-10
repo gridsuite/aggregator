@@ -1,0 +1,18 @@
+{
+  "filter": {
+    "artifactId": "gridsuite-filter",
+    "properties": ["gridsuite-filter.version", "filter.version"]
+  },
+  "computation": {
+    "artifactId": "gridsuite-computation",
+    "properties": ["gridsuite-computation.version", "computation.version"]
+  },
+  "network-modification": {
+    "artifactId": "gridsuite-network-modification",
+    "properties": ["gridsuite-network-modification.version", "network-modification.version"]
+  },
+  "actions": {
+    "artifactId": "gridsuite-actions",
+    "properties": ["gridsuite-actions.version", "actions.version"]
+  }
+}
