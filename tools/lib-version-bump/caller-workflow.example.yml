@@ -1,0 +1,16 @@
+# Copy this file to .github/workflows/dependents-report.yml in a lib repository
+# (filter, computation, network-modification, actions) and set the right `lib` value.
+# It comments each pull request with the list of repositories to bump after a release.
+name: Dependents report
+
+on:
+  pull_request:
+
+jobs:
+  dependents:
+    permissions:
+      contents: read
+      pull-requests: write
+    uses: gridsuite/aggregator/.github/workflows/lib-dependents-report.yml@main
+    with:
+      lib: filter

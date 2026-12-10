@@ -1,0 +1,151 @@
+name: Dispatch lib version bump
+
+# Opens a "Bump <lib> to <version>" PR in every repository depending on the lib
+# (gridsuite-dependencies, other libs, servers) that overrides the version locally.
+
+on:
+  workflow_dispatch:
+    inputs:
+      lib:
+        description: "Lib to bump"
+        required: true
+        type: choice
+        options:
+          - filter
+          - computation
+          - network-modification
+          - actions
+      version:
+        description: "New version of the lib (X.Y.Z)"
+        required: true
+        type: string
+      pat-token:
+        description: PAT token (with repo and workflow permissions)
+        required: true
+        type: string
+      repos:
+        description: "JSON array of repository URLs to bump (all dependents if left empty)"
+        default: ""
+        required: false
+        type: string
+      dry-run:
+        description: "Only show the changes, do not push nor open PRs"
+        default: true
+        type: boolean
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    environment: main
+
+    steps:
+      - name: Checkout aggregator repository
+        uses: actions/checkout@v4
+        with:
+          submodules: false
+
+      - name: Mask GH_TOKEN Token
+        run: |
+          echo "::add-mask::$PAT_TOKEN"
+          echo "GH_TOKEN=$PAT_TOKEN" >> $GITHUB_ENV
+        env:
+          PAT_TOKEN: ${{ github.event.inputs.pat-token }} # just for defense against script injection
+
+      - name: Validate pat-token input
+        run: |
+          scopes=$(gh api -i user 2>&1 | grep -i 'x-oauth-scopes:' | cut -d' ' -f2-)
+
+          if [[ -n "$scopes" && "$scopes" == *"workflow"* ]]; then
+              echo "✅ Token is valid and has the 'workflow' scope"
+          elif [[ -n "$scopes" ]]; then
+              echo "⚠️ Token is valid but missing the 'workflow' scope"
+              exit 1
+          else
+              echo "❌ Invalid token"
+              exit 1
+          fi
+
+      - name: Validate version
+        run: |
+          if [[ ! "$VERSION" =~ ^[0-9]+(\.[0-9]+)*(-SNAPSHOT)?$ ]]; then
+            echo "❌ Invalid version '$VERSION'"
+            exit 1
+          fi
+        env:
+          VERSION: ${{ github.event.inputs.version }}
+
+      - name: Update backend submodules (main, shallow)
+        run: |
+          paths=$(git config -f .gitmodules --get-regexp '^submodule\..*\.path$' | awk '{print $2}' | grep '^backend/')
+          # shellcheck disable=SC2086
+          git submodule update --init --remote --depth 1 --jobs 8 -- $paths
+
+      - name: Find targets
+        run: |
+          tools/lib-version-bump/find-dependents.sh "$LIB" > dependents.json
+
+          # only repositories that override the version locally can be bumped
+          jq '[.[] | select(.property != null)]' dependents.json > targets.json
+
+          if [[ -n "$REPOS" ]]; then
+            jq -e 'type == "array" and length > 0' <<< "$REPOS" > /dev/null || {
+              echo "❌ repos must be a non-empty JSON array"; exit 1; }
+            # each requested URL must be a known dependent
+            while read -r url; do
+              jq -e --arg url "$url" 'any(.[]; .url == $url)' targets.json > /dev/null || {
+                echo "❌ URL '$url' is not a bumpable dependent of $LIB"; exit 1; }
+            done < <(jq -r '.[]' <<< "$REPOS")
+            jq --argjson repos "$REPOS" '[.[] | select(.url as $u | $repos | index($u))]' targets.json > filtered.json
+            mv filtered.json targets.json
+          fi
+
+          echo "ℹ️ Targets:"
+          jq -r '.[] | "- \(.url) (\(.property) = \(.current))"' targets.json
+          echo "ℹ️ Dependents using the BOM only (nothing to bump):"
+          jq -r '.[] | select(.property == null) | "- \(.url)"' dependents.json
+        env:
+          LIB: ${{ github.event.inputs.lib }}
+          REPOS: ${{ github.event.inputs.repos }}
+
+      - name: Bump versions and open PRs
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          branch="bump-$LIB-$VERSION"
+          failed=0
+          while read -r target; do
+            url=$(jq -r '.url' <<< "$target")
+            pom=$(jq -r '.pom' <<< "$target")
+            prop=$(jq -r '.property' <<< "$target")
+            slug=$(echo "$url" | cut -d/ -f4-5 | sed 's/\.git$//')
+            echo "::group::$slug"
+
+            workdir=$(mktemp -d)
+            gh repo clone "$slug" "$workdir" -- --depth 1 --branch main || { failed=1; echo "::endgroup::"; continue; }
+
+            rc=0
+            tools/lib-version-bump/bump-repo.sh "$workdir" "$pom" "$prop" "$VERSION" || rc=$?
+            if [[ $rc -eq 2 ]]; then
+              echo "ℹ️ Nothing to do for $slug"
+            elif [[ $rc -ne 0 ]]; then
+              echo "❌ Bump failed for $slug"; failed=1
+            elif [[ "$DRY_RUN" == "true" ]]; then
+              git -C "$workdir" diff
+            else
+              git -C "$workdir" checkout -b "$branch"
+              git -C "$workdir" commit -am "Bump $LIB to $VERSION"
+              git -C "$workdir" push origin "$branch"
+              gh pr create --repo "$slug" --base main --head "$branch" \
+                --title "Bump $LIB to $VERSION" \
+                --body "Automated bump of \`$LIB\` to \`$VERSION\` (\`$prop\` in \`$pom\`) from gridsuite/aggregator." \
+                || failed=1
+            fi
+            echo "::endgroup::"
+          done < <(jq -c '.[]' targets.json)
+
+          exit $failed
+        env:
+          LIB: ${{ github.event.inputs.lib }}
+          VERSION: ${{ github.event.inputs.version }}
+          DRY_RUN: ${{ github.event.inputs.dry-run }}

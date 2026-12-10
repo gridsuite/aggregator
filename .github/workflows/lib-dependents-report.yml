@@ -1,0 +1,78 @@
+name: Lib dependents report
+
+# Lists the repositories depending on a gridsuite lib (libs, gridsuite-dependencies, servers).
+# Reusable: call it from a lib repository on pull_request (see tools/lib-version-bump/caller-workflow.example.yml),
+# or run it manually.
+
+on:
+  workflow_call:
+    inputs:
+      lib:
+        description: "Lib name (filter, computation, network-modification, actions)"
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      lib:
+        description: "Lib name (filter, computation, network-modification, actions)"
+        required: true
+        type: choice
+        options:
+          - filter
+          - computation
+          - network-modification
+          - actions
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout aggregator repository
+        uses: actions/checkout@v4
+        with:
+          repository: gridsuite/aggregator
+          ref: main
+          submodules: false
+
+      - name: Update backend submodules (main, shallow)
+        run: |
+          paths=$(git config -f .gitmodules --get-regexp '^submodule\..*\.path$' | awk '{print $2}' | grep '^backend/')
+          # shellcheck disable=SC2086
+          git submodule update --init --remote --depth 1 --jobs 8 -- $paths
+
+      - name: Find dependents
+        env:
+          LIB: ${{ inputs.lib }} # just for defense against script injection
+        run: |
+          {
+            echo "<!-- lib-dependents-report -->"
+            echo "### Dependents of \`$LIB\`"
+            echo
+            echo "Repositories to bump when releasing a new version of \`$LIB\` (version of each dependent read on \`main\`):"
+            echo
+            tools/lib-version-bump/find-dependents.sh "$LIB" --markdown
+            echo
+            echo "_Procedure: see the aggregator README, section \"Bump a library version\"._"
+          } > report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Comment on the pull request
+        if: github.event_name == 'pull_request'
+        continue-on-error: true # forks only have a read-only token, the job summary remains available
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          body=$(jq -n --rawfile body report.md '{body: $body}')
+          comment_id=$(gh api "repos/$REPO/issues/$PR_NUMBER/comments" --paginate \
+            --jq '.[] | select(.body | contains("<!-- lib-dependents-report -->")) | .id' | head -1)
+          if [[ -n "$comment_id" ]]; then
+            gh api -X PATCH "repos/$REPO/issues/comments/$comment_id" --input - <<< "$body"
+          else
+            gh api -X POST "repos/$REPO/issues/$PR_NUMBER/comments" --input - <<< "$body"
+          fi
